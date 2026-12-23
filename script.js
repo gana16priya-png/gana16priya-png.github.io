@@ -1,3 +1,15 @@
+// Keep the portfolio URL clean when opened from referral links.
+(() => {
+  const url = new URL(window.location.href);
+  let changed = false;
+  for (const key of [...url.searchParams.keys()]) {
+    if (key.toLowerCase().startsWith('utm_')) {
+      url.searchParams.delete(key);
+      changed = true;
+    }
+  }
+  if (changed) window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash);
+})();
 const projects={
 wishield:{title:'WiShield',subtitle:'Privacy-preserving fall detection',summary:'WiShield uses fluctuations in Wi-Fi Channel State Information (CSI) to analyze human activity without cameras or wearable devices.',points:['Acquire CSI signals using an ESP32-S3 and process them using digital signal processing.','Apply adaptive room calibration and interference mitigation to support robust activity analysis.','Integrate lightweight edge inference with emergency alerts, GSM/LTE fallback and a monitoring dashboard.'],note:'Designed as a contactless sensing and alerting system; no clinical accuracy or deployment claims are made.'},
 proxy:{title:'Results-Day Network Proxy',subtitle:'High-concurrency reverse-proxy architecture',summary:'A systems-engineering project targeting the predictable demand spikes associated with releasing results for approximately 800,000 student records.',points:['Use Pingora, a Rust reverse-proxy framework, with load balancing and health checks across origins.','Design caching, database pre-warming and consistent request routing to reduce origin load.','Use admission control, bounded queues and request filtering to handle overload and automated traffic.'],note:'800,000 is the target record count, not a measured concurrent-user benchmark.'},
